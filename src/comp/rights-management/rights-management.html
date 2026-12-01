@@ -52,7 +52,7 @@
           <tbody>
             <tr *ngIf="rights">
               <td>{{ rights.dlName }}</td>
-              <td>{{ rights.dlOwner || noOwnerText }}</td>
+              <td>{{ rights.dlOwner ? ownerForDisplay(rights.dlOwner) : noOwnerText }}</td>
               <td>{{ usedSource === 'Cloud' ? 'Cloud' : 'On-Prem' }}</td>
             </tr>
           </tbody>

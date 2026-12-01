@@ -28,5 +28,26 @@ export function extractDlDetails(res: any): DlDetails | null {
   return { dlName, dlOwner };
 }
 
+/**
+ * DL Owner text for display only: drops any mail domain from the IDs in the
+ * trailing brackets, so the screen shows the plain ID.
+ *   "AKASH GOWDA /EXT/IT/ICICILOMBARD/BLR (ILOM35124@ilgicltd.com)"
+ *     → "AKASH GOWDA /EXT/IT/ICICILOMBARD/BLR (ILOM35124)"
+ *   "A, B (ILOM1@x.com, ILOM2)" → "A, B (ILOM1, ILOM2)"
+ * The value sent to the API is not changed; the API resolves the owner and
+ * always mails {ID}@ its configured domain.
+ */
+export function ownerForDisplay(owner: string | null | undefined): string {
+  const text = String(owner ?? '').trim();
+  return text.replace(/\(([^()]*)\)\s*$/, (_m, ids: string) => {
+    const plain = ids
+      .split(',')
+      .map((id) => id.trim().split('@')[0].trim())
+      .filter((id) => id.length > 0)
+      .join(', ');
+    return `(${plain})`;
+  });
+}
+
 /** Shown in the DL Owner cell when the API returns no owner. */
 export const NO_OWNER_TEXT = 'No owner assigned';

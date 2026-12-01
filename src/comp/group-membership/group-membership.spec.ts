@@ -50,6 +50,28 @@ describe('GroupMembershipComponent submit', () => {
       expect(cells).toEqual(['TEST-DL-CRUD-', owner, 'Cloud']);
     });
 
+    it('Cloud owner: shows the ID without domain, but submits the raw API value', async () => {
+      const cloudOwner = 'AKASH GOWDA /EXT/IT/ICICILOMBARD/BLR (ILOM35124@ilgicltd.com)';
+      groupService.getByDLName.and.returnValue(of({ success: true, data: { dlName: 'TestDLSunilAkash', dlOwner: cloudOwner } }));
+      groupService.addOrRemoveDLMembership.and.returnValue(of({ success: true, message: 'ok' }));
+      const fixture = TestBed.createComponent(GroupMembershipComponent);
+      const c = fixture.componentInstance;
+      c.dlName = 'TestDLSunilAkash';
+      c.source = 'Cloud';
+
+      c.getMembers();
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      const cells = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('tbody td')).map((td) => td.textContent?.trim());
+      expect(cells).toEqual(['TestDLSunilAkash', 'AKASH GOWDA /EXT/IT/ICICILOMBARD/BLR (ILOM35124)', 'Cloud']);
+
+      c.empIDs = 'ilom35124';
+      c.action = 'Remove';
+      c.modifyMembership();
+      expect(groupService.addOrRemoveDLMembership.calls.mostRecent().args[0].dlOwner).toBe(cloudOwner);
+    });
+
     it('shows an error instead of an empty table when the API returns no data', () => {
       groupService.getByDLName.and.returnValue(of({ success: true, data: null }));
       component.members = null;

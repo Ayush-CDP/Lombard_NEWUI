@@ -8,7 +8,7 @@ import { ValidationService } from '../../services/validation-service';
 import { Subject, takeUntil } from 'rxjs';
 import { Auth } from '../../services/auth';
 import { getFeatureErrorMessage } from '../../Shared/http-error';
-import { extractDlDetails, NO_OWNER_TEXT } from '../../Shared/dl-details';
+import { extractDlDetails, NO_OWNER_TEXT, ownerForDisplay } from '../../Shared/dl-details';
 
 @Component({
   selector: 'app-group-membership',
@@ -35,6 +35,8 @@ export class GroupMembershipComponent implements OnDestroy {
   /** Get Details in flight: the button is disabled, so no duplicate calls (API rate limit). */
   loading = false;
   readonly noOwnerText = NO_OWNER_TEXT;
+  /** DL Owner on screen without any mail domain; the raw value is still what gets submitted. */
+  readonly ownerForDisplay = ownerForDisplay;
 
   constructor(
     private groupService: GroupMembershipService,

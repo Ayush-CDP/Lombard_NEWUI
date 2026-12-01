@@ -7,7 +7,7 @@ import { Alert } from '../../Shared/alert/alert/alert';
 import { ValidationService } from '../../services/validation-service';
 import { Auth } from '../../services/auth';
 import { getFeatureErrorMessage } from '../../Shared/http-error';
-import { extractDlDetails, NO_OWNER_TEXT } from '../../Shared/dl-details';
+import { extractDlDetails, NO_OWNER_TEXT, ownerForDisplay } from '../../Shared/dl-details';
 
 @Component({
   selector: 'app-rights-management',
@@ -33,6 +33,8 @@ export class RightsManagementComponent {
   /** View Rights in flight: the button is disabled, so no duplicate calls (API rate limit). */
   loading = false;
   readonly noOwnerText = NO_OWNER_TEXT;
+  /** DL Owner on screen without any mail domain; the raw value is still what gets submitted. */
+  readonly ownerForDisplay = ownerForDisplay;
 
   constructor(
     private rightsService: RightsManagementService,
